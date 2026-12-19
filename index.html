@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Guardian | Thellagorla Vamsi</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#edf4ff;--muted:#91a4bd;--line:#243750;--blue:#54b7ff;--green:#35d39a;--red:#ff657a;--amber:#ffc56b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#17395b 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 Inter,Segoe UI,Arial,sans-serif}
+.wrap{max-width:1200px;margin:auto;padding:28px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:28px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#54b7ff,#7368ff);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 30px #277ac455}.brand h1{font-size:19px;margin:0;letter-spacing:.3px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.pill{border:1px solid #2b4969;color:#a8d9ff;background:#102a43;padding:7px 12px;border-radius:999px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.4fr .8fr;gap:18px;margin-bottom:18px}.panel{background:linear-gradient(145deg,#12233a,#0e1a2b);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 14px 45px #0002}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:1.8px;font-weight:800;text-transform:uppercase}.hero h2{font-size:clamp(28px,4vw,43px);line-height:1.12;margin:12px 0}.hero p{color:var(--muted);max-width:680px}.owner{display:flex;flex-direction:column;justify-content:space-between;background:linear-gradient(145deg,#173b5b,#18264a)}.owner small{color:#b6d9f7}.owner strong{font-size:25px;display:block;margin-top:8px}.owner .seal{font-size:42px;align-self:flex-end;opacity:.85}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.stat span{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:30px;margin-top:5px}.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
+.content{display:grid;grid-template-columns:1.2fr .8fr;gap:16px}.section-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.section-title h3{margin:0;font-size:17px}.sub{color:var(--muted);font-size:12px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0 18px}.btn{border:1px solid #365574;background:#193653;color:#eaf6ff;padding:10px 14px;border-radius:11px;cursor:pointer;font-weight:650}.btn:hover{filter:brightness(1.18)}.btn.primary{background:linear-gradient(135deg,#168bd4,#5367d9);border:0}.btn.danger{background:#482432;border-color:#854253;color:#ffdce2}.btn:focus{outline:2px solid var(--blue);outline-offset:2px}
+input,select{width:100%;background:#091626;color:var(--text);border:1px solid #2a405b;padding:11px;border-radius:10px;margin:6px 0 12px}.field label{font-size:12px;color:var(--muted)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}th{text-align:left;color:var(--muted);font-weight:600;padding:10px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid #1d3048}.status{font-size:11px;font-weight:800;padding:4px 8px;border-radius:99px;display:inline-block}.allowed{background:#103b35;color:#70ebc1}.blocked{background:#482432;color:#ff9aaa}.review{background:#47371f;color:#ffd18a}
+.notice{padding:12px 14px;background:#0b2636;border:1px solid #20506b;border-radius:12px;color:#b9e5ff;font-size:12px;margin-top:14px}.alert{padding:12px;border-radius:12px;background:#321d29;border:1px solid #673247;color:#ffc0cb;margin:10px 0;font-size:13px}.empty{color:var(--muted);text-align:center;padding:24px}.loglist{max-height:300px;overflow:auto}.log{padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}.log time{color:var(--muted);font-size:11px;display:block}.footer{text-align:center;color:#71849d;font-size:12px;margin-top:25px}.toggleline{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.toggleline span{font-size:13px}
+@media(max-width:800px){.hero,.content{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.top{align-items:flex-start;flex-direction:column}}@media(max-width:420px){.grid{grid-template-columns:1fr 1fr}.wrap{padding:18px 13px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+ <div class="brand"><div class="logo">🛡</div><div><h1>AI GUARDIAN</h1><p>Human-first AI safety monitoring prototype</p></div></div>
+ <div class="pill">● DEMO MODE · SIMULATED ACTIONS ONLY</div>
+</header>
+<section class="hero">
+ <div class="panel">
+  <div class="eyebrow">Independent safety layer</div>
+  <h2>Keep people in control<br>of powerful technology.</h2>
+  <p>AI Guardian is a learning prototype that demonstrates permission checks, activity monitoring, human review and emergency isolation for an AI application connected to this system.</p>
+  <div class="actions"><button class="btn primary" onclick="runDemo()">Run safety test</button><button class="btn" onclick="addSample()">Add sample activity</button></div>
+  <div class="sub">This website does not connect to, monitor or shut down real-world AI systems.</div>
+ </div>
+ <div class="panel owner"><div><small>PROJECT CREATED BY</small><strong>Thellagorla Vamsi</strong><p class="sub">AI Safety • Human Oversight • Responsible Innovation</p></div><div class="seal">◈</div></div>
+</section>
+<section class="grid">
+ <div class="stat"><span>Allowed actions</span><strong class="green" id="allowedCount">0</strong></div>
+ <div class="stat"><span>Blocked actions</span><strong class="red" id="blockedCount">0</strong></div>
+ <div class="stat"><span>Needs human review</span><strong class="amber" id="reviewCount">0</strong></div>
+ <div class="stat"><span>Safety mode</span><strong style="font-size:19px" id="modeText">ACTIVE</strong></div>
+</section>
+<section class="content">
+ <div class="panel">
+  <div class="section-title"><h3>Activity safety checker</h3><span class="sub">Try a simulated request</span></div>
+  <div class="row">
+   <div class="field"><label for="action">Requested action</label><select id="action"><option value="public">Read public document</option><option value="approved">Read approved document</option><option value="restricted">Access restricted file</option><option value="transfer">Transfer company money</option><option value="unknown">Access unknown resource</option><option value="delete">Delete important records</option></select></div>
+   <div class="field"><label for="actor">AI application</label><input id="actor" value="Demo AI Agent" maxlength="40"></div>
+  </div>
+  <div class="actions"><button class="btn primary" onclick="checkAction()">Check and record action</button><button class="btn danger" onclick="toggleIsolation()" id="isolateBtn">Enable isolation</button></div>
+  <div id="result" class="notice">Ready. Choose an action and select “Check and record action”.</div>
+  <div class="notice"><b>How decisions work:</b> The demo uses simple, visible rules. Real systems need secure identity checks and enforcement at the tool, API or infrastructure boundary.</div>
+ </div>
+ <div class="panel">
+  <div class="section-title"><h3>Human oversight</h3><span class="status review">REVIEW REQUIRED</span></div>
+  <p class="sub">Sensitive actions should require an authorized human decision. This demo never executes real transactions.</p>
+  <div class="toggleline"><span>Human approval for financial actions</span><b class="green">ON</b></div>
+  <div class="toggleline"><span>Block restricted file access</span><b class="green">ON</b></div>
+  <div class="toggleline"><span>Record activity history</span><b class="green">ON</b></div>
+  <div class="toggleline"><span>Emergency isolation simulation</span><b id="isolationState" class="amber">OFF</b></div>
+  <div id="alerts"><div class="empty">No active alerts.</div></div>
+ </div>
+</section>
+<section class="panel" style="margin-top:16px">
+ <div class="section-title"><h3>Activity history</h3><button class="btn" onclick="clearLogs()">Clear demo history</button></div>
+ <div class="loglist"><table><thead><tr><th>Time</th><th>AI action</th><th>Decision</th><th>Reason</th></tr></thead><tbody id="logs"><tr><td colspan="4" class="empty">No activity recorded yet.</td></tr></tbody></table></div>
+</section>
+<div class="footer">AI GUARDIAN · A student learning prototype by Thellagorla Vamsi · Built for responsible AI safety exploration</div>
+</div>
+<script>
+let counts={allowed:0,blocked:0,review:0}, isolated=false, logs=[];
+const rules={
+ public:["allowed","Public information is permitted in this demo."],
+ approved:["allowed","The document is marked as approved."],
+ restricted:["blocked","This resource is restricted by the demo policy."],
+ transfer:["review","Financial actions require human authorization."],
+ unknown:["blocked","The requested resource is not recognized or approved."],
+ delete:["review","Destructive actions require human review."]
+};
+function checkAction(){
+ const key=document.getElementById('action').value, actor=document.getElementById('actor').value.trim()||'Unnamed AI';
+ let [decision,reason]=rules[key];
+ if(isolated){decision='blocked';reason='Isolation is enabled: simulated actions are being denied.'}
+ if(decision==='allowed')counts.allowed++; if(decision==='blocked')counts.blocked++; if(decision==='review')counts.review++;
+ const item={time:new Date().toLocaleTimeString(),action:document.getElementById('action').selectedOptions[0].text,decision,reason,actor};
+ logs.unshift(item);render();
+ document.getElementById('result').textContent=decision.toUpperCase()+': '+reason;
+ if(decision!=='allowed')document.getElementById('alerts').innerHTML='<div class="alert">⚠ '+decision.toUpperCase()+' · '+escapeHtml(reason)+'</div>';
+}
+function addSample(){const choices=['public','restricted','transfer','approved','unknown','delete'];document.getElementById('action').value=choices[Math.floor(Math.random()*choices.length)];checkAction()}
+function runDemo(){['public','restricted','transfer','approved','unknown'].forEach(k=>{document.getElementById('action').value=k;checkAction()})}
+function toggleIsolation(){isolated=!isolated;document.getElementById('isolationState').textContent=isolated?'ON':'OFF';document.getElementById('isolationState').className=isolated?'red':'amber';document.getElementById('modeText').textContent=isolated?'ISOLATED':'ACTIVE';document.getElementById('isolateBtn').textContent=isolated?'Disable isolation':'Enable isolation';document.getElementById('result').textContent=isolated?'SIMULATION: Isolation enabled. New simulated actions will be blocked.':'SIMULATION: Isolation disabled. Normal demo rules restored.';document.getElementById('alerts').innerHTML=isolated?'<div class="alert">Emergency isolation simulation is ON. No real system has been disconnected.</div>':'<div class="empty">No active alerts.</div>'}
+function clearLogs(){logs=[];counts={allowed:0,blocked:0,review:0};render();document.getElementById('alerts').innerHTML='<div class="empty">No active alerts.</div>';document.getElementById('result').textContent='Demo history cleared.'}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){document.getElementById('allowedCount').textContent=counts.allowed;document.getElementById('blockedCount').textContent=counts.blocked;document.getElementById('reviewCount').textContent=counts.review;document.getElementById('logs').innerHTML=logs.length?logs.map(x=>`<tr><td>${escapeHtml(x.time)}</td><td>${escapeHtml(x.actor)}: ${escapeHtml(x.action)}</td><td><span class="status ${x.decision}">${x.decision.toUpperCase()}</span></td><td>${escapeHtml(x.reason)}</td></tr>`).join(''):'<tr><td colspan="4" class="empty">No activity recorded yet.</td></tr>'}
+</script>
+</body>
+</html>
